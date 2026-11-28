@@ -310,3 +310,160 @@ html[data-admin-theme="dark"] textarea {
 .sale-price-badge { display:inline-flex; align-items:center; width:max-content; padding:3px 7px; border-radius:999px; color:#fff; background:#a51d31; font-size:.68rem; font-weight:800; }
 @media(max-width:560px) {
 }
+
+/* Homepage mobile header + hero: safe-area aware (notch / Dynamic Island).
+   At the top the header floats over the hero photo; once the page scrolls it
+   becomes a solid frosted bar that also covers the status-bar area, so content
+   never shows behind the clock or the Dynamic Island. */
+:root {
+  --safe-top: env(safe-area-inset-top, 0px);
+  --safe-right: env(safe-area-inset-right, 0px);
+  --safe-bottom: env(safe-area-inset-bottom, 0px);
+  --safe-left: env(safe-area-inset-left, 0px);
+}
+@media (max-width: 900px) {
+  html:has(.home-site-header) { background-color: #1c1512; }
+
+  .home-site-header {
+    padding: calc(var(--safe-top) + 8px) max(12px, var(--safe-right)) 8px max(12px, var(--safe-left)) !important;
+    -webkit-backdrop-filter: none !important;
+    backdrop-filter: none !important;
+    transition: padding .28s ease;
+  }
+  .home-site-header::before {
+    content: "";
+    position: absolute;
+    inset: 0 0 auto;
+    height: calc(var(--safe-top) + 110px);
+    background: linear-gradient(180deg, rgba(18,13,10,.62) 0%, rgba(18,13,10,.28) 55%, rgba(18,13,10,0) 100%);
+    pointer-events: none;
+    z-index: -1;
+    transition: opacity .28s ease;
+  }
+  /* Frosted layer of the scrolled bar. Blur lives on pseudo-elements: a
+     backdrop-filter on the header or .nav would become the containing block
+     of the position:fixed mobile menu and push it down the screen. */
+  .home-site-header::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: rgba(28,21,18,.9);
+    -webkit-backdrop-filter: blur(18px) saturate(140%);
+    backdrop-filter: blur(18px) saturate(140%);
+    box-shadow: 0 1px 0 rgba(255,255,255,.06), 0 10px 28px rgba(0,0,0,.2);
+    opacity: 0;
+    pointer-events: none;
+    z-index: -1;
+    transition: opacity .28s ease;
+  }
+  .home-site-header .nav {
+    isolation: isolate;
+    min-height: 56px !important;
+    padding: 0 8px 0 14px !important;
+    gap: 8px;
+    border-radius: 18px !important;
+    border: 1px solid rgba(255,255,255,.16) !important;
+    background: transparent !important;
+    box-shadow: 0 10px 30px rgba(0,0,0,.18) !important;
+    -webkit-backdrop-filter: none !important;
+    backdrop-filter: none !important;
+    transition: border-color .28s ease, box-shadow .28s ease;
+  }
+  .home-site-header .nav::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+    background: rgba(28,21,18,.5);
+    -webkit-backdrop-filter: blur(18px) saturate(140%);
+    backdrop-filter: blur(18px) saturate(140%);
+    pointer-events: none;
+    z-index: -1;
+    transition: opacity .28s ease;
+  }
+  .home-site-header .brand img { width: clamp(118px, 34vw, 140px) !important; height: 40px !important; }
+  .home-site-header .nav-actions { gap: 6px !important; }
+  .home-site-header .nav-actions > .site-theme-toggle,
+  .home-site-header .nav-actions > .mobile-cart,
+  .home-site-header .nav-actions > .menu-toggle {
+    flex-basis: 40px;
+    width: 40px !important;
+    min-width: 40px !important;
+    height: 40px !important;
+    border-radius: 12px !important;
+    color: #fff !important;
+    border: 1px solid rgba(255,255,255,.2) !important;
+    background: rgba(255,255,255,.08) !important;
+  }
+  .home-site-header .nav-actions > .mobile-cart .cart-badge {
+    top: -6px; right: -6px;
+    min-width: 18px; height: 18px; line-height: 18px;
+    font-size: .66rem;
+    box-shadow: 0 0 0 2px #1c1512;
+  }
+
+  .home-site-header.is-scrolled {
+    padding-top: calc(var(--safe-top) + 4px) !important;
+    padding-bottom: 4px !important;
+    pointer-events: auto;
+  }
+  .home-site-header.is-scrolled::before,
+  .home-site-header.is-scrolled .nav::before { opacity: 0; }
+  .home-site-header.is-scrolled::after { opacity: 1; }
+  .home-site-header.is-scrolled .nav {
+    border-color: transparent !important;
+    box-shadow: none !important;
+  }
+  .home-site-header .nav-links,
+  .home-site-header .nav-links.open { inset-block-start: calc(var(--safe-top) + 78px) !important; }
+
+  /* Hero: full-bleed photo under the status bar, content clear of the header. */
+  .hero { min-height: 100svh !important; }
+  .hero .hero-stage {
+    min-height: 100svh !important;
+    padding: calc(var(--safe-top) + 96px) max(20px, var(--safe-right)) calc(var(--safe-bottom) + 44px) max(20px, var(--safe-left)) !important;
+    border-radius: 0 0 28px 28px;
+    background-position: 56% center !important;
+  }
+  .hero .hero-stage::before {
+    background: linear-gradient(180deg, rgba(18,13,10,.5) 0%, rgba(18,13,10,.3) 32%, rgba(18,13,10,.38) 62%, rgba(18,13,10,.72) 100%) !important;
+  }
+  .hero .hero-content { width: min(100%, 520px) !important; }
+  .hero .hero-sale-kicker { margin-bottom: 18px; padding: 7px 13px; font-size: .68rem; letter-spacing: .16em; }
+  html[data-admin-theme] .hero .hero-content h1 {
+    max-width: 11ch;
+    color: #fff !important;
+    font-size: clamp(2.6rem, 12vw, 3.8rem) !important;
+    line-height: 1 !important;
+    letter-spacing: -.035em !important;
+    text-shadow: 0 4px 24px rgba(0,0,0,.35);
+  }
+  html[data-admin-theme] .hero .hero-content .hero-seo-intro {
+    max-width: 34ch;
+    margin-top: 16px;
+    color: rgba(255,255,255,.9) !important;
+    font-size: .98rem;
+    line-height: 1.55;
+  }
+  .hero .hero-content .hero-cta {
+    width: min(100%, 280px);
+    min-height: 52px;
+    margin-top: 30px !important;
+    border-color: rgba(255,255,255,.75);
+    background: rgba(255,255,255,.12);
+    -webkit-backdrop-filter: blur(10px);
+  }
+}
+@media (max-width: 390px) {
+  .home-site-header { padding-left: max(10px, var(--safe-left)) !important; padding-right: max(10px, var(--safe-right)) !important; }
+  .home-site-header .nav { padding: 0 6px 0 12px !important; gap: 6px; }
+  .home-site-header .brand img { width: 112px !important; height: 38px !important; }
+  .home-site-header .nav-actions { gap: 5px !important; }
+  .home-site-header .nav-actions > .site-theme-toggle,
+  .home-site-header .nav-actions > .mobile-cart,
+  .home-site-header .nav-actions > .menu-toggle { flex-basis: 38px; width: 38px !important; min-width: 38px !important; height: 38px !important; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .home-site-header, .home-site-header::before, .home-site-header::after,
+  .home-site-header .nav, .home-site-header .nav::before { transition: none; }
+}

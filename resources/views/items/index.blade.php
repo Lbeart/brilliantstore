@@ -46,7 +46,7 @@
   <link rel="alternate" hreflang="en" href="{{ $localizedUrl('en') }}">
   <link rel="alternate" hreflang="sr" href="{{ $localizedUrl('sr') }}">
   <link rel="alternate" hreflang="x-default" href="{{ $localizedUrl('sq') }}">
-  <meta name="theme-color" content="#7f1d2d">
+  <meta name="theme-color" content="#1c1512">
   <meta name="apple-mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
   <script>try { if (localStorage.getItem('brillant-theme-version') !== '2') { localStorage.setItem('brillant-theme-version', '2'); localStorage.setItem('brillant-admin-theme', 'light'); } document.documentElement.dataset.adminTheme = localStorage.getItem('brillant-admin-theme') || 'light'; } catch (_) { document.documentElement.dataset.adminTheme = 'light'; }</script>
@@ -1493,44 +1493,7 @@
       .hero-content h1 { max-width:690px; font-size:clamp(3rem,12vw,5.8rem); }
     }
     @media (max-width:560px) {
-      html,
-      body {
-        margin:0;
-        padding:0;
-        background-color:#30251f;
-        background-image:url('{{ asset('images/home/hero-luxury-curtains.jpg') }}');
-        background-position:57% top;
-        background-size:100vw 100dvh;
-        background-repeat:no-repeat;
-      }
-      main { margin:0; padding:0; }
-      .site-header { padding-top:max(12px,calc(env(safe-area-inset-top) + 6px)); }
-      .hero {
-        position:relative;
-        z-index:1;
-        width:100%;
-        min-height:calc(100svh + env(safe-area-inset-top));
-        min-height:calc(100dvh + env(safe-area-inset-top));
-        margin:0;
-        padding:0;
-        overflow:visible;
-        background:transparent;
-      }
-      .hero-stage {
-        width:100%;
-        min-height:calc(100svh + env(safe-area-inset-top));
-        min-height:calc(100dvh + env(safe-area-inset-top));
-        margin-top:calc(-1 * env(safe-area-inset-top));
-        padding-top:calc(env(safe-area-inset-top) * 2);
-        border-radius:0 0 28px 28px;
-        background-position:57% top;
-        background-size:100vw 100dvh;
-        background-repeat:no-repeat;
-      }
-      .hero-stage::before { background:linear-gradient(180deg,rgba(20,14,11,.3),rgba(20,14,11,.46) 52%,rgba(20,14,11,.62)); }
-      .hero-content { width:calc(100% - 28px); margin-top:64px; }
-      .hero-content h1 { font-size:clamp(3.15rem,16vw,4.7rem); line-height:.94; }
-      .hero-content .hero-cta { min-width:210px; margin-top:32px; }
+      /* Safe-area (notch / Dynamic Island) layout lives in css/site-theme.css. */
       .hero-scroll { display:none; }
     }
 
@@ -1919,7 +1882,7 @@
       .chat-footer > span { display:none; }
     }
   </style>
-  <link rel="stylesheet" href="{{ asset('css/site-theme.css') }}?v=20261107.9">
+  <link rel="stylesheet" href="{{ asset('css/site-theme.css') }}?v=20261128.1">
 </head>
 <body>
   @php
@@ -2419,6 +2382,21 @@
       const chatHistory = [];
       let chatBusy = false;
       let lastChatProductIds = [];
+
+      // Header-i merr sfond të plotë pasi largohemi nga hero, që përmbajtja
+      // të mos duket poshtë orës / Dynamic Island në iPhone.
+      const siteHeader = document.querySelector('.home-site-header');
+      if (siteHeader) {
+        let headerTicking = false;
+        const updateHeader = function () {
+          siteHeader.classList.toggle('is-scrolled', window.scrollY > 24);
+          headerTicking = false;
+        };
+        window.addEventListener('scroll', function () {
+          if (!headerTicking) { headerTicking = true; window.requestAnimationFrame(updateHeader); }
+        }, { passive: true });
+        updateHeader();
+      }
 
       function setChat(open) {
         if (!chatPanel || !chatToggle) return;
