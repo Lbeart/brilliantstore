@@ -1140,7 +1140,7 @@
               </div>
 
               <div class="bf-label {{ $discountPercent ? 'is-discount' : '' }}">
-                <span>{{ $discountPercent ? '-'.$discountPercent.'% ZBRITJE' : 'BLACK FRIDAY' }}</span>
+                <span>{{ $discountPercent ? '-'.$discountPercent.'% ZBRITJE' : 'OFERTË' }}</span>
               </div>
 
               @if($sizeLabel)

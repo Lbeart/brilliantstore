@@ -991,7 +991,7 @@
     <div class="col-lg-5">
       <span class="bf-chip">
         <i class="bi bi-stars"></i>
-        BLACK FRIDAY · BRILLANT
+        OFERTË SPECIALE
       </span>
 
       <h1 class="h2 mb-2">{{ $product->name }}</h1>

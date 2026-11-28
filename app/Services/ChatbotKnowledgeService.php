@@ -18,7 +18,7 @@ class ChatbotKnowledgeService
         array $cart = []
     ): array {
         $current = $this->normalize($message);
-        $dealsRequest = Str::contains($current, ['black friday', 'blackfriday', 'ofert', 'zbrit', 'ulje', 'promocion', 'sale', 'aksion']);
+        $dealsRequest = Str::contains($current, ['ofert', 'zbrit', 'ulje', 'promocion', 'sale', 'aksion']);
         $trackingCode = $this->extractTrackingCode($message);
         $tracking = $this->trackingSummary($trackingCode);
         $intent = $this->categoryIntent($current);
@@ -144,7 +144,7 @@ class ChatbotKnowledgeService
 
             $offers = collect($products)->map(fn (array $product) => $product['name'].' ('.number_format((float) $product['old_price'], 2).' € → '.number_format((float) $product['current_price'], 2).' €, '.$product['discount_percent'].'% zbritje)')->implode('; ');
 
-            return 'Po, këto janë ofertat aktive Black Friday: '.$offers.'. Çmimet dhe zbritjet janë marrë nga produktet aktuale në website; hape kartën për detaje.';
+            return 'Po, këto janë ofertat aktive: '.$offers.'. Çmimet dhe zbritjet janë marrë nga produktet aktuale në website; hape kartën për detaje.';
         }
 
         if (($tracking['lookup_requested'] ?? false) === true) {
